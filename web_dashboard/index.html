@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RESQORA | Rover Command Station</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M8 12h8M12 8v8"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RESQORA</span>
+          <span class="brand-sub">RQ-001 COMMAND</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="control">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+          <span>Rover Control</span>
+        </button>
+        <button class="nav-item" data-page="sensors">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 12h4l3-7 4 14 3-7h4"/>
+          </svg>
+          <span>Live Sensors</span>
+        </button>
+        <button class="nav-item" data-page="alerts">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span>Alerts &amp; Events</span>
+          <span class="nav-badge" id="alertBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-page="logs">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Activity Logs</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sys-meta">
+          <span class="meta-label">AP ADDRESS</span>
+          <span class="meta-val tabular">192.168.10.1</span>
+        </div>
+        <div class="sys-meta">
+          <span class="meta-label">SSID</span>
+          <span class="meta-val">RESQORA</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-group">
+            <h1 class="page-title" id="pageTitle">Mission Overview</h1>
+            <span class="rover-id-tag">ROVER ID: RQ-001</span>
+          </div>
+        </div>
+
+        <div class="header-telemetry">
+          <div class="status-pill" id="wifiStatusPill">
+            <span class="dot"></span>
+            <span class="pill-label">Wi-Fi:</span>
+            <span class="pill-val" id="hdrWifi">CONNECTING</span>
+          </div>
+          <div class="status-pill" id="arduinoStatusPill">
+            <span class="dot"></span>
+            <span class="pill-label">Arduino:</span>
+            <span class="pill-val" id="hdrArduino">UNKNOWN</span>
+          </div>
+          <div class="status-pill" id="roverStatusPill">
+            <span class="dot"></span>
+            <span class="pill-label">State:</span>
+            <span class="pill-val" id="hdrRoverState">STANDBY</span>
+          </div>
+          <div class="header-clock">
+            <div class="clock-item">
+              <span class="clock-label">UPTIME</span>
+              <span class="clock-val tabular" id="hdrUptime">--:--:--</span>
+            </div>
+            <div class="clock-item">
+              <span class="clock-label">LOCAL TIME</span>
+              <span class="clock-val tabular" id="hdrLocalTime">--:--:--</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Connection Error Banner -->
+      <div class="conn-banner" id="connBanner" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span id="connBannerText">Hardware disconnected. Telemetry unavailable. Motors defaulted to STOP.</span>
+      </div>
+
+      <!-- Page Content Container -->
+      <main class="content-area">
+
+        <!-- PAGE 1: OVERVIEW -->
+        <section class="page active" id="page-overview">
+          <div class="kpi-grid">
+            <div class="panel kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">ROVER STATUS</span>
+                <span class="badge" id="ovOnlineBadge">OFFLINE</span>
+              </div>
+              <div class="kpi-value" id="ovDirection">--</div>
+              <div class="kpi-sub">Motor: <span id="ovMotorStatus" class="tabular">--</span></div>
+            </div>
+
+            <div class="panel kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">OBSTACLE DISTANCE</span>
+                <span class="badge" id="ovDistBadge">--</span>
+              </div>
+              <div class="kpi-value tabular" id="ovDistance">-- cm</div>
+              <div class="kpi-sub">HC-SR04 Ultrasonic</div>
+            </div>
+
+            <div class="panel kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">AMBIENT TEMP</span>
+                <span class="badge" id="ovTempBadge">--</span>
+              </div>
+              <div class="kpi-value tabular" id="ovTemp">-- °C</div>
+              <div class="kpi-sub">LM35 Analog Sensor</div>
+            </div>
+
+            <div class="panel kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">PIR MOTION</span>
+                <span class="badge" id="ovMotionBadge">--</span>
+              </div>
+              <div class="kpi-value" id="ovMotion">--</div>
+              <div class="kpi-sub">Passive Infrared</div>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Environmental &amp; Gas Telemetry</h2>
+                <span class="panel-tag">RAW ANALOG</span>
+              </div>
+              <div class="telemetry-rows">
+                <div class="t-row">
+                  <div class="t-info">
+                    <span class="t-name">MQ-2 Flammable Gas / Smoke</span>
+                    <span class="t-desc">Relative analog response (not certified ppm)</span>
+                  </div>
+                  <div class="t-val-group">
+                    <span class="t-val tabular" id="ovMq2">--</span>
+                    <span class="badge" id="ovMq2Badge">--</span>
+                  </div>
+                </div>
+                <div class="t-row">
+                  <div class="t-info">
+                    <span class="t-name">MQ-7 Carbon Monoxide</span>
+                    <span class="t-desc">Relative analog response (not certified ppm)</span>
+                  </div>
+                  <div class="t-val-group">
+                    <span class="t-val tabular" id="ovMq7">--</span>
+                    <span class="badge" id="ovMq7Badge">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Active Alerts</h2>
+                <button class="btn-link" data-nav="alerts">View All</button>
+              </div>
+              <div class="list-container" id="ovAlertsList">
+                <div class="empty-state">No active alerts.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Recent Rover Activity</h2>
+              <button class="btn-link" data-nav="logs">Full Log</button>
+            </div>
+            <div class="list-container" id="ovActivityList">
+              <div class="empty-state">Waiting for system events...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: ROVER CONTROL -->
+        <section class="page" id="page-control">
+          <div class="control-layout">
+            <div class="panel control-pad-panel">
+              <div class="panel-header">
+                <h2>Directional Drive Control</h2>
+                <span class="panel-tag">PRESS &amp; HOLD</span>
+              </div>
+              <p class="control-hint">Motors run only while a directional control is held. Releasing, switching pages, or losing connection triggers immediate STOP.</p>
+
+              <div class="dpad-grid">
+                <div class="dpad-spacer"></div>
+                <button class="dpad-btn" id="btnForward" data-cmd="FORWARD" aria-label="Move Forward">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="18 15 12 9 6 15"/>
+                  </svg>
+                  <span>FORWARD</span>
+                </button>
+                <div class="dpad-spacer"></div>
+
+                <button class="dpad-btn" id="btnLeft" data-cmd="LEFT" aria-label="Turn Left">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  <span>LEFT</span>
+                </button>
+
+                <button class="estop-btn" id="btnEstop" aria-label="Emergency Stop">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="6" y="6" width="12" height="12"/>
+                  </svg>
+                  <span>E-STOP</span>
+                </button>
+
+                <button class="dpad-btn" id="btnRight" data-cmd="RIGHT" aria-label="Turn Right">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                  <span>RIGHT</span>
+                </button>
+
+                <div class="dpad-spacer"></div>
+                <button class="dpad-btn" id="btnReverse" data-cmd="REVERSE" aria-label="Move Reverse">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                  <span>REVERSE</span>
+                </button>
+                <div class="dpad-spacer"></div>
+              </div>
+            </div>
+
+            <div class="control-side">
+              <div class="panel">
+                <div class="panel-header">
+                  <h2>Drive Telemetry</h2>
+                  <span class="badge" id="ctrlConfirmBadge">IDLE</span>
+                </div>
+                <div class="stat-pair-grid">
+                  <div class="stat-box">
+                    <span class="stat-label">CONFIRMED STATE</span>
+                    <span class="stat-val" id="ctrlMotorState">--</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-label">OBSTACLE CLEARANCE</span>
+                    <span class="stat-val tabular" id="ctrlObstacle">-- cm</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h2>Speed Throttle</h2>
+                  <span class="tabular speed-readout" id="speedPctLabel">60%</span>
+                </div>
+                <div class="slider-wrap">
+                  <input type="range" id="speedSlider" min="30" max="100" value="60" step="5">
+                  <div class="slider-ticks">
+                    <span>30%</span>
+                    <span>65%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+                <div class="speed-meta">
+                  <span>PWM Output: <strong class="tabular" id="pwmValueLabel">153</strong> / 255</span>
+                  <span>Max Limit: <strong class="tabular" id="maxSpeedLabel">100%</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: LIVE SENSORS -->
+        <section class="page" id="page-sensors">
+          <div class="sensor-grid">
+            <!-- HC-SR04 -->
+            <div class="panel sensor-card">
+              <div class="panel-header">
+                <h2>HC-SR04 Ultrasonic</h2>
+                <span class="badge" id="senDistBadge">--</span>
+              </div>
+              <div class="sensor-main-val tabular" id="senDistVal">-- cm</div>
+              <div class="bar-track">
+                <div class="bar-fill" id="senDistBar" style="width: 0%"></div>
+              </div>
+              <div class="sensor-meta-row">
+                <span>Obstacle Threshold: <strong class="tabular" id="senDistThresh">25 cm</strong></span>
+                <span id="senDistStatus">Waiting for data</span>
+              </div>
+            </div>
+
+            <!-- LM35 -->
+            <div class="panel sensor-card">
+              <div class="panel-header">
+                <h2>LM35 Temperature</h2>
+                <span class="badge" id="senTempBadge">--</span>
+              </div>
+              <div class="sensor-main-val tabular" id="senTempVal">-- °C</div>
+              <div class="temp-history" id="senTempHistory">
+                <span class="history-label">Recent readings:</span>
+                <span class="history-vals tabular" id="senTempHistVals">--</span>
+              </div>
+              <div class="sensor-meta-row">
+                <span>Range: 0–100 °C</span>
+                <span id="senTempStatus">Waiting for data</span>
+              </div>
+            </div>
+
+            <!-- MQ-2 -->
+            <div class="panel sensor-card">
+              <div class="panel-header">
+                <h2>MQ-2 Gas / Smoke</h2>
+                <span class="badge" id="senMq2Badge">--</span>
+              </div>
+              <div class="sensor-main-val tabular" id="senMq2Val">--</div>
+              <div class="bar-track">
+                <div class="bar-fill" id="senMq2Bar" style="width: 0%"></div>
+              </div>
+              <div class="sensor-meta-row">
+                <span>Raw ADC (0–1023)</span>
+                <span id="senMq2Warmup">Warm-up: Checking</span>
+              </div>
+              <p class="sensor-disclaimer">Relative analog response only. Not a certified gas concentration or ppm measurement.</p>
+            </div>
+
+            <!-- MQ-7 -->
+            <div class="panel sensor-card">
+              <div class="panel-header">
+                <h2>MQ-7 Carbon Monoxide</h2>
+                <span class="badge" id="senMq7Badge">--</span>
+              </div>
+              <div class="sensor-main-val tabular" id="senMq7Val">--</div>
+              <div class="bar-track">
+                <div class="bar-fill" id="senMq7Bar" style="width: 0%"></div>
+              </div>
+              <div class="sensor-meta-row">
+                <span>Raw ADC (0–1023)</span>
+                <span id="senMq7Warmup">Warm-up: Checking</span>
+              </div>
+              <p class="sensor-disclaimer">Relative analog response only. Not a certified CO concentration or ppm measurement.</p>
+            </div>
+
+            <!-- PIR -->
+            <div class="panel sensor-card">
+              <div class="panel-header">
+                <h2>PIR Motion Sensor</h2>
+                <span class="badge" id="senPirBadge">--</span>
+              </div>
+              <div class="sensor-main-val" id="senPirVal">--</div>
+              <div class="sensor-meta-row">
+                <span>Last Detection:</span>
+                <span class="tabular" id="senPirLast">None recorded</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: ALERTS & EVENTS -->
+        <section class="page" id="page-alerts">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Alert Management</h2>
+              <div class="header-actions">
+                <button class="btn-secondary" id="btnAckAll">Acknowledge All</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Severity</th>
+                    <th>Timestamp</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="alertsTableBody">
+                  <tr><td colspan="5" class="empty-cell">No alerts recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: ACTIVITY LOGS -->
+        <section class="page" id="page-logs">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>System Activity Log</h2>
+              <button class="btn-secondary" id="btnClearLogs">Clear Local View</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Category</th>
+                    <th>Event Description</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody">
+                  <tr><td colspan="3" class="empty-cell">No activity recorded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: SETTINGS -->
+        <section class="page" id="page-settings">
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Rover &amp; Network Identity</h2>
+              </div>
+              <div class="settings-list">
+                <div class="setting-row">
+                  <span class="s-label">Rover ID</span>
+                  <span class="s-val tabular">RQ-001</span>
+                </div>
+                <div class="setting-row">
+                  <span class="s-label">Wi-Fi Access Point SSID</span>
+                  <span class="s-val">RESQORA</span>
+                </div>
+                <div class="setting-row">
+                  <span class="s-label">Wi-Fi Security</span>
+                  <span class="s-val">WPA2-PSK (Protected)</span>
+                </div>
+                <div class="setting-row">
+                  <span class="s-label">Dashboard IP Address</span>
+                  <span class="s-val tabular">192.168.10.1</span>
+                </div>
+                <div class="setting-row">
+                  <span class="s-label">Sensor Warm-Up Status</span>
+                  <span class="s-val" id="setWarmupStatus">Checking...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Safety &amp; Drive Parameters</h2>
+              </div>
+              <form id="settingsForm" class="settings-form">
+                <div class="form-group">
+                  <label for="setObstacleThresh">Obstacle Stopping Threshold (cm)</label>
+                  <input type="number" id="setObstacleThresh" min="10" max="100" value="25">
+                </div>
+                <div class="form-group">
+                  <label for="setMaxSpeed">Maximum Speed Limit (%)</label>
+                  <input type="number" id="setMaxSpeed" min="30" max="100" value="100">
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn-primary">Apply Parameters</button>
+                  <button type="button" class="btn-danger" id="btnRestartSystem">Restart Rover</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Connection Diagnostics</h2>
+              <button class="btn-secondary" id="btnRunDiag">Run Check</button>
+            </div>
+            <div class="diag-grid">
+              <div class="diag-item">
+                <span class="s-label">API Endpoint</span>
+                <span class="s-val tabular" id="diagEndpoint">GET /api/status</span>
+              </div>
+              <div class="diag-item">
+                <span class="s-label">Last Poll Latency</span>
+                <span class="s-val tabular" id="diagLatency">-- ms</span>
+              </div>
+              <div class="diag-item">
+                <span class="s-label">Poll Interval</span>
+                <span class="s-val tabular">600 ms</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
