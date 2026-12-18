@@ -455,6 +455,43 @@
 
   $("btnRunDiag").addEventListener("click", fetchStatus);
 
+  // Mobile Camera Feed
+  let camConnected = false;
+  const camImg = $("camStreamImg");
+  const camPlaceholder = $("camPlaceholder");
+  const camBadge = $("camStatusBadge");
+  const btnCamToggle = $("btnCamToggle");
+
+  function setCameraState(connected) {
+    camConnected = connected;
+    if (connected) {
+      const url = $("camUrlInput").value.trim();
+      if (!url) return;
+      camImg.src = url;
+      camImg.hidden = false;
+      camPlaceholder.hidden = true;
+      camBadge.textContent = "LIVE";
+      camBadge.className = "badge ok";
+      btnCamToggle.textContent = "Disconnect";
+      addLog("CAMERA", `Connected to mobile camera stream: ${url}`);
+    } else {
+      camImg.removeAttribute("src");
+      camImg.hidden = true;
+      camPlaceholder.hidden = false;
+      camBadge.textContent = "OFFLINE";
+      camBadge.className = "badge";
+      btnCamToggle.textContent = "Connect";
+    }
+  }
+
+  btnCamToggle.addEventListener("click", () => setCameraState(!camConnected));
+  camImg.addEventListener("error", () => {
+    if (camConnected) {
+      setCameraState(false);
+      addLog("CAMERA", "Mobile camera stream unreachable.");
+    }
+  });
+
   // Clock & Init
   setInterval(() => {
     $("hdrLocalTime").textContent = formatTime(new Date());
